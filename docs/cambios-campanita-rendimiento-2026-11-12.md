@@ -56,9 +56,9 @@ Cada evento incluye un ícono según el tipo, el detalle del movimiento y la fec
 - `backend/src/models/notificacion.models.js`
 - `backend/src/controllers/notificaciones.controllers.js`
 - `backend/src/routes/notificaciones.routes.js`
-- `frontend/js/notificaciones.js`
-- `frontend/js/sesion.js` (inicialización solo para administradores)
-- `frontend/css/estilo-general.css` (estilos y adaptación a móvil)
+- `public/js/notificaciones.js`
+- `public/js/sesion.js` (inicialización solo para administradores)
+- `public/css/estilo-general.css` (estilos y adaptación a móvil)
 - Marcado repetido en las 9 páginas del panel y en `inicio-usuario.html`
 
 ---

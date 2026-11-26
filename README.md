@@ -22,7 +22,8 @@ localhost:3001                     backend/ (puerto 3001)                  src/d
 ```text
 .
 ├── package.json                  scripts npm y dependencias (Node.js)
-├── frontend/                     (consume la API del backend)
+├── index.js                      punto de entrada Express que detecta Vercel
+├── public/                       archivos estáticos servidos por Vercel y Express
 │   ├── login.html, index.html, usuarios.html, libros.html, configuracion.html  (admin)
 │   ├── prestamos.html, pedidos.html, historial.html, crear-pedido.html         (préstamos)
 │   ├── catalogo.html, inicio-usuario.html                                       (alumnos y docentes)
@@ -133,7 +134,7 @@ listar cuando la fecha estimada ya pasó y el préstamo sigue en curso.
 
 ### Campanita de actividad (reemplaza a Reportes)
 
-La campanita del encabezado (`frontend/js/notificaciones.js`) muestra la actividad reciente del
+La campanita del encabezado (`public/js/notificaciones.js`) muestra la actividad reciente del
 panel: usuarios registrados, pedidos/reservas, préstamos entregados, devoluciones, cancelaciones
 y sanciones. Se arma en el backend con las tablas reales (`usuarios`, `pedidos`,
 `pedido_historial`, `sanciones`) mediante `GET /api/notificaciones`; no duplica datos ni requiere
@@ -218,7 +219,7 @@ Vas a ver:
 
 Abrí **<http://localhost:3001>** y entrá con el DNI y la contraseña del administrador.
 
-La dirección de la API (`frontend/js/config.js`) usa el **mismo origen** cuando el frontend lo
+La dirección de la API (`public/js/config.js`) usa el **mismo origen** cuando el frontend lo
 sirve este backend. Por eso también funciona desde un celular u otra PC de la LAN entrando a
 `http://IP-DE-LA-PC:3001`. Si abrís el frontend con Live Server (por ejemplo `:5500`), sigue
 apuntando a `http://localhost:3001/api`.

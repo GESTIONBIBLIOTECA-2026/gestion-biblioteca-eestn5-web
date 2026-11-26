@@ -71,7 +71,7 @@ El Router define cómo el mundo exterior (el navegador) se comunica con nuestro 
 
 ---
 
-### 4️⃣ Paso 4: La Vista y el Cliente (`frontend/`) — *El Consumo y la Experiencia*
+### 4️⃣ Paso 4: La Vista y el Cliente (`public/`) — *El Consumo y la Experiencia*
 Recién cuando los 3 pasos anteriores existen y responden en Postman o en el navegador, se programa la interfaz.
 
 **Preguntas que el grupo debe responderse:**
@@ -188,11 +188,11 @@ Antes de tocar el código, cada grupo debe poder completar este cuadro en una ho
    * **Qué agregar:** Agregar la ruta raíz `router.get("/", getCatalogo)` para listar el catálogo completo.
 
 #### 🆕 Archivos Nuevos a Crear (Frontend):
-1. `frontend/libros.html`:
+1. `public/libros.html`:
    * Maquetar la vista principal de la biblioteca: barra superior con link de regreso al inicio, input buscador (`#input-busqueda`) y un contenedor `<section id="grilla-libros">` vacío para que JavaScript pinte las tarjetas.
-2. `frontend/css/libros.css`:
+2. `public/css/libros.css`:
    * Estilos para las tarjetas de libros, badges de stock (verde para disponible, rojo para agotado) y diseño responsivo para móviles.
-3. `frontend/js/libros.js`:
+3. `public/js/libros.js`:
    * Función para hacer `fetch("/api/libros")` al cargar la página y generar el HTML dinámico de cada libro.
    * Event listener en el buscador para filtrar en vivo por título o autor.
 
@@ -222,12 +222,12 @@ Antes de tocar el código, cada grupo debe poder completar este cuadro en una ho
      * `router.put("/:id/devolucion", putDevolucion)`
 
 #### 🆕 Archivos Nuevos a Crear (Frontend):
-1. `frontend/pedidos.html`:
+1. `public/pedidos.html`:
    * Formulario con input de DNI, botón de verificación de alumno, selector de libro y selector de fecha/días de devolución.
    * Tabla o tarjetas con la lista de préstamos activos y botón "Registrar Devolución".
-2. `frontend/css/pedidos.css`:
+2. `public/css/pedidos.css`:
    * Estilos del formulario móvil y estados de los préstamos (a tiempo en verde, atrasado en rojo).
-3. `frontend/js/pedidos.js`:
+3. `public/js/pedidos.js`:
    * Llamada con `fetch()` a `/api/usuarios/dni/:dni` (hecho por G5) para validar si el alumno está habilitado.
    * Envío del formulario con `fetch("/api/prestamos", { method: "POST", body: ... })` para registrar el préstamo.
 
@@ -243,11 +243,11 @@ Antes de tocar el código, cada grupo debe poder completar este cuadro en una ho
    * Implementar `getHistorialUsuario()` (`GET /api/usuarios/:id/historial`) haciendo el `JOIN` con la tabla `pedidos` para ver qué libros tiene cada usuario.
 3. `backend/src/controllers/prestamos.controllers.js` o `busqueda.controllers.js`:
    * **Qué agregar:** Crear la función `getMetricasDashboard()` que consulte los totales globales (`libros_total`, `prestamos_activos`, `alumnos_morosos`) y exponerla en `GET /api/dashboard`.
-4. `frontend/js/inicio.js` e `index.html`:
+4. `public/js/inicio.js` e `index.html`:
    * **Qué mejorar:** Conectar los números y contadores del inicio (`#total-prestamos`, `#total-morosos`, etc.) para que muestren las métricas reales que devuelve `GET /api/dashboard` en vez de números fijos.
-5. `frontend/js/usuarios-ui.js`:
+5. `public/js/usuarios-ui.js`:
    * **Qué mejorar:** En el modal de detalle del usuario, pintar la sección de préstamos activos consumiendo `/api/usuarios/:id/historial`.
 
 #### 🗑️ Qué deben purgar / delegar:
-* Eliminar `frontend/libros.html` y `frontend/css/admin-catalogo.css` de sus ramas (`g5-andrada`, `g5-barufaldi`): el módulo de libros es responsabilidad exclusiva de Grupo 6.
+* Eliminar `public/libros.html` y `public/css/admin-catalogo.css` de sus ramas (`g5-andrada`, `g5-barufaldi`): el módulo de libros es responsabilidad exclusiva de Grupo 6.
 

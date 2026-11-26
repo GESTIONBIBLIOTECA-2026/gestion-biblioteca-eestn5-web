@@ -17,7 +17,7 @@ import librosRoutes from "./src/routes/libros.routes.js";
 import notificacionesRoutes from "./src/routes/notificaciones.routes.js";
 
 const app = express();
-const carpetaFrontend = fileURLToPath(new URL("../frontend", import.meta.url));
+const carpetaFrontend = fileURLToPath(new URL("../public", import.meta.url));
 
 app.disable("x-powered-by");
 app.use(compression());
